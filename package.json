@@ -1,0 +1,18 @@
+{
+  "name": "product-pipeline",
+  "version": "1.0.0",
+  "description": "AI agent pipeline for digital product creation",
+  "type": "module",
+  "scripts": {
+    "start": "node pipeline/orchestrator.js",
+    "pipeline": "node pipeline/orchestrator.js",
+    "agents": "claude agents",
+    "status": "node -e \"const s=JSON.parse(require('fs').readFileSync('pipeline/state.json','utf8')); console.log(JSON.stringify(s,null,2))\""
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "latest"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

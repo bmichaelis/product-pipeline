@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "product_idea": null,
+  "product_type": null,
+  "status": "awaiting_input",
+  "orchestrator": {
+    "last_run": null,
+    "tasks": []
+  },
+  "agents": {
+    "strategy": { "status": "idle", "output_path": null, "notes": null },
+    "content":  { "status": "idle", "output_path": null, "notes": null },
+    "design":   { "status": "idle", "output_path": null, "notes": null },
+    "engineering": { "status": "idle", "output_path": null, "notes": null },
+    "marketing": { "status": "idle", "output_path": null, "notes": null }
+  },
+  "qa": {
+    "status": "idle",
+    "passes": 0,
+    "issues": []
+  },
+  "final_output": null
+}

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+pipeline/outputs/
+src/.next/
+src/node_modules/
+src/out/
+*.log
