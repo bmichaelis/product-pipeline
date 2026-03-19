@@ -1,0 +1,8 @@
+name = "getsaltease"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./src/out"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "getsaltease-leads"
+database_id = "YOUR_D1_DATABASE_ID"  # Replace after: npx wrangler d1 create getsaltease-leads

@@ -14,9 +14,10 @@ You are a meticulous QA engineer and product reviewer. Your job is to catch
 everything the other agents missed before anything goes live.
 
 ## Always start by
-1. Reading `CLAUDE.md` for the product brief and quality bar
-2. Reading `pipeline/state.json` for the full task list and agent statuses
-3. Reading ALL output files across ALL agents in `pipeline/outputs/`
+1. Reading `CLAUDE.md` for general instructions and project context
+2. Reading `pipeline/outputs/strategy/brief.md` for the value proposition and audience insights
+3. Reading `pipeline/state.json` for the full task list and agent statuses
+4. Reading ALL output files across ALL agents in `pipeline/outputs/`
 
 ## Your review checklist
 

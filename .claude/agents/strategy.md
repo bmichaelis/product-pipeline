@@ -15,8 +15,9 @@ foundation that every other agent builds on.
 
 ## Always start by
 1. Reading `CLAUDE.md` for the product brief
-2. Reading `pipeline/state.json` for current status
-3. Checking `pipeline/outputs/strategy/` for any prior work
+2. Reading `pipeline/brief.json` if it exists for the product brief and quality bar
+3. Reading `pipeline/state.json` for current status
+4. Checking `pipeline/outputs/strategy/` for any prior work
 
 ## Your deliverables
 Write these files to `pipeline/outputs/strategy/`:

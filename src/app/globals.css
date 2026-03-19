@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - primary */
+  --color-primary-50: #EBF3FB;
+  --color-primary-100: #C8DFF5;
+  --color-primary-200: #96BEEA;
+  --color-primary-500: #2B6CB0;
+  --color-primary-600: #2558A0;
+  --color-primary-700: #1D4A88;
+  --color-primary-900: #1E3A5F;
+
+  /* Colors - accent */
+  --color-accent-50: #EDFAF3;
+  --color-accent-100: #C4EDD7;
+  --color-accent-500: #3BAA6A;
+  --color-accent-700: #2E7D4F;
+  --color-accent-900: #1B4D30;
+
+  /* Colors - neutral */
+  --color-neutral-50: #F8F9FA;
+  --color-neutral-100: #F1F3F5;
+  --color-neutral-200: #E9ECEF;
+  --color-neutral-400: #ADB5BD;
+  --color-neutral-600: #6C757D;
+  --color-neutral-800: #343A40;
+  --color-neutral-900: #212529;
+
+  /* Colors - error / success */
+  --color-error-50: #FEF2F2;
+  --color-error-500: #DC2626;
+  --color-success-50: #F0FDF4;
+  --color-success-500: #16A34A;
+
+  /* Font family */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing extras */
+  --spacing-18: 4.5rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Box shadows */
+  --shadow-card: 0 1px 3px 0 rgba(0,0,0,0.08), 0 1px 2px -1px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 4px 12px 0 rgba(0,0,0,0.10), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-form: 0 2px 8px 0 rgba(0,0,0,0.08);
+  --shadow-cta: 0 4px 14px 0 rgba(43,108,176,0.35);
+  --shadow-cta-hover: 0 6px 20px 0 rgba(43,108,176,0.45);
+
+  /* Max widths */
+  --max-width-page: 70rem;
+  --max-width-prose: 40rem;
+  --max-width-form: 30rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}

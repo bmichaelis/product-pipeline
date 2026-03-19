@@ -81,7 +81,7 @@ jobs:
     name: Deploy to Vercel
     runs-on: ubuntu-latest
     needs: run-pipeline
-    if: success()
+    if: false  # Enable by removing this line when using Vercel
     # Only deploy if product_type is website, landing_page, or saas_app
     # This is checked inside the step via state.json
 
@@ -127,12 +127,12 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-  # ── Deploy to Cloudflare Pages (static products) ─────────────────────────────
+  # ── Deploy to Cloudflare Pages ───────────────────────────────────────────────
   deploy-cloudflare:
     name: Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
     needs: run-pipeline
-    if: false  # Enable by removing this line when using Cloudflare
+    if: success()
 
     steps:
       - name: Checkout
@@ -143,6 +143,29 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      - name: Derive project name from product title
+        id: project
+        run: |
+          NAME=$(node -e "
+            const s = JSON.parse(require('fs').readFileSync('pipeline/state.json','utf8'));
+            console.log(s.product_title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,63));
+          ")
+          echo "name=$NAME" >> $GITHUB_OUTPUT
+
+      - name: Create Cloudflare Pages project if it doesn't exist
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            --request POST \
+            --url "https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/pages/projects" \
+            --header "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            --header "Content-Type: application/json" \
+            --data "{\"name\":\"${{ steps.project.outputs.name }}\",\"production_branch\":\"main\"}")
+          # 200 = created, 409 = already exists — both are fine
+          if [[ "$STATUS" != "200" && "$STATUS" != "409" ]]; then
+            echo "Failed to create Pages project (HTTP $STATUS)"
+            exit 1
+          fi
+
       - name: Build
         run: cd src && npm ci && npm run build
 
@@ -151,6 +174,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
+          projectName: ${{ steps.project.outputs.name }}
           directory: src/out
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

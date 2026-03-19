@@ -15,11 +15,12 @@ You implement exactly what the design and content agents specify — no
 improvising on layout or copy.
 
 ## Always start by
-1. Reading `CLAUDE.md` for the full project context
-2. Reading `pipeline/state.json` for current status
-3. Reading ALL files in `pipeline/outputs/design/`
-4. Reading ALL files in `pipeline/outputs/content/`
-5. Checking if a Next.js project already exists in `src/`
+1. Reading `CLAUDE.md` for general instructions and project context
+2. Reading `pipeline/outputs/strategy/brief.md` for the value proposition and audience insights
+3. Reading `pipeline/state.json` for current status
+4. Reading ALL files in `pipeline/outputs/design/`
+5. Reading ALL files in `pipeline/outputs/content/`
+6. Checking if a Next.js project already exists in `src/`
 
 ## Setup (if src/ is empty)
 ```bash

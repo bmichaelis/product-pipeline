@@ -67,12 +67,11 @@ npm run status
 | Secret | Description |
 |--------|-------------|
 | `ANTHROPIC_API_KEY` | Your Anthropic API key |
-| `VERCEL_TOKEN` | Vercel deploy token |
-| `VERCEL_ORG_ID` | Your Vercel org ID |
-| `VERCEL_PROJECT_ID` | Your Vercel project ID |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token (if using CF) |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID (if using CF) |
-| `CLOUDFLARE_PROJECT_NAME` | Cloudflare Pages project name (if using CF) |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token (`Cloudflare Pages — Edit` permission) |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| `VERCEL_TOKEN` | Vercel deploy token (optional — Vercel disabled by default) |
+| `VERCEL_ORG_ID` | Vercel org ID (optional) |
+| `VERCEL_PROJECT_ID` | Vercel project ID (optional) |
 
 ### Trigger via GitHub issue
 1. Create an issue with the label `product-idea`
@@ -127,6 +126,23 @@ Budget caps per agent run (configurable in `orchestrator.js`):
 - **Typical full run: $15–25**
 
 Set `maxBudgetUsd` lower in `orchestrator.js` to cap costs, or higher for more thorough output.
+
+---
+
+## Running steps manually in Claude Code
+
+You can run each pipeline step individually by prompting Claude Code directly — no orchestrator needed. Each step reads from the previous step's output folder and writes to its own.
+
+| Step | Input | Output folder | Prompt |
+|------|-------|---------------|--------|
+| 1. Strategy | `pipeline/brief.md` | `pipeline/outputs/strategy/` | `Run the strategy agent` |
+| 2. Content | strategy outputs | `pipeline/outputs/content/` | `Run the content agent` |
+| 3. Design | strategy + content | `pipeline/outputs/design/` | `Run the design agent` |
+| 4. Engineering | all above | `pipeline/outputs/engineering/` | `Run the engineering agent` |
+| 5. Marketing | strategy + content | `pipeline/outputs/marketing/` | `Run the marketing agent` |
+| 6. QA | everything | `pipeline/outputs/qa/` | `Run the QA agent` |
+
+Steps 4 (Engineering) and 5 (Marketing) can run in parallel once Design and Content are complete.
 
 ---
 

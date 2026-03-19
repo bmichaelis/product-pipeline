@@ -24,7 +24,7 @@ own their named section.
 
 ## Tech stack defaults
 - Frontend: Next.js 14 + Tailwind CSS
-- Deployment: Vercel (websites/apps) or Cloudflare Pages (static/edge)
+- Deployment: Cloudflare Pages (default) or Vercel (disabled, enable in workflow)
 - Package manager: npm
 - Language: TypeScript
 
@@ -50,11 +50,7 @@ The orchestrator falls back to the CLI argument if no `pipeline/brief.md` exists
 The brief is stored in `pipeline/state.json` under `product_brief` once the pipeline runs.
 
 ## Current product idea
-<!-- The orchestrator fills this in when it runs -->
-PENDING — see "Starting the pipeline" above
+undefined: undefined
 
-## Session continuity
-- Always read `pipeline/state.json` first — check `product_brief` for the full context
-- Read `pipeline/brief.md` if it exists for the original planning notes
-- Read the git log (`git log --oneline -20`) to see recent agent activity
-- Pick up the highest-priority incomplete task from `pipeline/state.json`
+**Type:** undefined
+**Audience:** undefined
