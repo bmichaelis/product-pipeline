@@ -5,4 +5,4 @@ pages_build_output_dir = "./src/out"
 [[d1_databases]]
 binding = "DB"
 database_name = "getsaltease-leads"
-database_id = "YOUR_D1_DATABASE_ID"  # Replace after: npx wrangler d1 create getsaltease-leads
+database_id = "b8a4304d-e78a-475a-b871-5a5d9fc91358"  # Replace after: npx wrangler d1 create getsaltease-leads
